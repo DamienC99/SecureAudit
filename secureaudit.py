@@ -44,5 +44,7 @@ def main():
         table.add_row(f'[{couleur}]{test["severity"]}[/]', test["check_id"], test["detail"])
     console.print(table)
     console.print(f"Score : [bold]{resultat['score']}/100[/] - Note {resultat['note']} ({resultat['checks_fail']}/{resultat['total_checks']} checks échoués)")
+    generer_rapport( resultat, args.output)
+    console.print(f"[green]{args.output} s'est généré avec succès[/]")
 if __name__ == "__main__":
     main()

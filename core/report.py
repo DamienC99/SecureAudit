@@ -50,4 +50,4 @@ def generer_rapport(rapport, output_file='rapport_audit.pdf'):
         story.append(Spacer(1, 0.3*cm))
 
     doc.build(story)
-    print(f"[*] Rapport généré : {output_file}")
+    #print(f"[*] Rapport généré : {output_file}")
