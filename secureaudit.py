@@ -27,7 +27,14 @@ def main():
     if args.password is None:
         args.password = getpass.getpass("Mot de passe SSH : ")
     console.print(f"[bold cyan]SecureAudit[/] - audit de {args.target}")
-    resultat = calculer_score( args.target, args.user, args.password)
+    try:
+        resultat = calculer_score( args.target, args.user, args.password)
+    except paramiko.ssh_exception.NoValidConnectionsError:
+        console.print("[red]Connection au serveur impossible[/]")
+        sys.exit(1)
+    except paramiko.AuthenticationException:
+        console.print("[red]Mot de passe SSH erroné[/]")
+        sys.exit(1)
     table = Table(title="tableau des échecs")
     table.add_column("Sévérité")
     table.add_column("Identifiant du check")
