@@ -28,7 +28,8 @@ def main():
         args.password = getpass.getpass("Mot de passe SSH : ")
     console.print(f"[bold cyan]SecureAudit[/] - audit de {args.target}")
     try:
-        resultat = calculer_score( args.target, args.user, args.password)
+        with console.status("Audit de sécurité en cours..."):
+            resultat = calculer_score( args.target, args.user, args.password)
     except paramiko.ssh_exception.NoValidConnectionsError:
         console.print("[red]Connection au serveur impossible[/]")
         sys.exit(1)
