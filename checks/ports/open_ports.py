@@ -6,6 +6,7 @@ class OpenPortsCheck(BaseCheck):
     name = "Ports ouverts inattendus"
     severity = "CRITICAL"
     score = 10
+    autorise = [22]
 
     def run(self, ssh_client):
         ip = ssh_client.get_transport().getpeername()[0]
@@ -17,7 +18,7 @@ class OpenPortsCheck(BaseCheck):
         for port in nm [ip]['tcp']:
             etat = nm[ip]['tcp'][port]['state']
             service = nm[ip]['tcp'][port]['name']
-            if etat == 'open':
+            if etat == 'open' and port not in self.autorise :
                 ports_ouverts.append({
                     'port': port,
                     'service': service,
