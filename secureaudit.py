@@ -41,14 +41,7 @@ def main():
     table.add_column("Identifiant du check")
     table.add_column("Détail")
     for test in resultat['resultats']:
-        if test["severity"] == "CRITICAL":
-            couleur = "red"
-        elif test["severity"] == "HIGH":
-            couleur = "dark_orange"
-        elif test["severity"] == "MEDIUM":
-            couleur = "yellow"
-        else:
-            couleur = "white"
+        couleur=COULEURS.get(test["severity"], "white")
         table.add_row(f'[{couleur}]{test["severity"]}[/]', test["check_id"], test["detail"])
     console.print(table)
     console.print(f"Score : [bold]{resultat['score']}/100[/] - Note {resultat['note']} ({resultat['checks_fail']}/{resultat['total_checks']} checks échoués)")
