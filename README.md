@@ -1,2 +1,2 @@
 # SecureAudit
-Outil d'audit de sécurité Linux - Projet alternance
+Outil d'audit de sécurité Linux 
